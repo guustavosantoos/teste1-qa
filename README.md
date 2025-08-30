@@ -29,14 +29,19 @@ cypress/
 
 ` $ npm init -y `
 
-
-2. Abra o runner do Cypress:  
+2. Instale o Cypress (última versão)  
 
 `
-$ npx cypress open  
+$ npm install cypress 
 `  
 
-3. Escolha o teste que deseja rodar em `cypress/e2e/cenarios/`.
+3. Rode o Cypress
+
+`
+npx cypress open
+`
+
+6. Escolha o teste que deseja rodar em `cypress/e2e/cenarios/`.
 
 ## Convenções
 
