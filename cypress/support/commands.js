@@ -1,25 +1,50 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+import locators from '../support/locators.js';
+
+Cypress.Commands.add('telaDeCadastro', () => {
+   
+    cy.viewport(1920, 1080)
+    cy.visit('/');
+    cy.get('[class="style__ContainerButton-sc-1wsixal-0 ihdmxA button__child"]')
+    .click()
+
+}),
+
+Cypress.Commands.add('verificandoContaSemSaldo', () => {
+    cy.get(locators.home.saldo, { timeout: 10000 })
+        .should('be.visible')
+        .invoke('text')
+        .then((text) => {
+            // Remove espaços não separáveis e espaços comuns
+            const saldoNormalizado = text.replace(/\s/g, '').replace('\u00A0', '')
+            expect(saldoNormalizado).to.include('R$0,00')
+        })
+}),
+
+Cypress.Commands.add('verificandoContaComSaldo', () => {
+
+    cy.get('#textBalance > span', { timeout: 10000 })
+        .should('be.visible')
+        .invoke('text')
+        .then((text) => {
+            // Remove espaços não separáveis e espaços comuns
+            const saldoNormalizado = text.replace(/\s/g, '').replace('\u00A0', '')
+            expect(saldoNormalizado).to.include('R$1.000,00')
+        })
+
+}),
+
+Cypress.Commands.add('validandoNomeUsuario', () => {
+    const name = 'admin Test'
+
+    cy.get('#textName')
+        .first()
+        .should('be.visible')
+        .invoke('text')
+        .then((texto) => {
+            expect(texto).to.contain(name)
+        })
+})
+
+
+
+
